@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Rus tili saytlari: statistika</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root{color-scheme:light;--page:#e9ebf8;--card:#fff;--ink:#17181f;--ink2:#62657a;--line:#e8e9f3;--soft:#f3f4fb;--blue:#4353ee;--oq:#aeb4d6;--lid:#4353ee;--ty:#f47230;--tugma:#00a888}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--page);color:var(--ink);font:400 15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+    button{font:inherit;color:inherit;cursor:pointer}
+    button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+    .karta{padding:22px;border-radius:24px;background:var(--card)}
+    .ilova{display:grid;grid-template-columns:210px minmax(0,1fr);gap:20px;max-width:1280px;margin:0 auto;padding:20px}
+    .yon{display:flex;flex-direction:column;position:sticky;top:20px;height:calc(100vh - 40px);min-height:520px;padding:24px 14px 14px;border-radius:24px;background:var(--card)}
+    .logo{display:flex;align-items:center;gap:10px;padding:0 10px 26px;font-weight:700;font-size:17px}
+    .logo svg{flex:none}
+    .yon p{padding:0 10px 8px;color:var(--ink2);font-size:13px}
+    .menyu{display:grid;gap:4px}
+    .menyu button{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;border:0;border-radius:13px;background:none;text-align:left}
+    .menyu button:hover{background:var(--soft)}
+    .menyu button[aria-pressed=true]{background:var(--blue);color:#fff;font-weight:600}
+    .menyu i{flex:none;width:12px;height:12px;border:2px solid currentColor;border-radius:4px}
+    .menyu .qora i{background:currentColor}
+    .menyu .ikkala i{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+    .jonli{margin-top:auto;padding:18px;border-radius:18px;background:#17181f;color:#fff}
+    .jonli b{display:block;font-size:22px;line-height:1.2}
+    .jonli small{color:#b9bccd;font-size:13px}
+    .tepa{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+    h1{font-size:28px;line-height:1.15;letter-spacing:-.01em}
+    .tepa p{color:var(--ink2)}
+    .davr{display:flex;padding:4px;border-radius:15px;background:var(--card)}
+    .davr button{min-height:40px;padding:0 14px;border:0;border-radius:11px;background:none;white-space:nowrap}
+    .davr button[aria-pressed=true]{background:#17181f;color:#fff}
+    .tor{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+    .ustun{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+    .sonlar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .son{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:158px;border:0;text-align:left;box-shadow:inset 0 0 0 0 var(--blue);transition:box-shadow .15s}
+    .son[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--blue)}
+    .son:first-child{background:linear-gradient(135deg,#4353ee,#5b69f6);color:#fff}
+    .son:first-child[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff,0 0 0 2px var(--blue)}
+    .bosh{display:flex;align-items:center;justify-content:space-between;min-height:42px}
+    .belgi{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--soft);color:var(--ink)}
+    .son:first-child .belgi{background:#fff;color:var(--blue)}
+    .farq{padding:3px 9px;border-radius:8px;background:#d5f7dc;color:#0b5a1e;font-size:13px;font-weight:600}
+    .farq.kam{background:#ffdfdf;color:#9b1c1c}
+    .son h2{margin-top:14px;font-size:14px;font-weight:600}
+    .qator{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}
+    .qator b{font-size:32px;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+    .qator small{color:var(--ink2);font-size:13px}
+    .son:first-child small{color:#e7e9ff}
+    h3{font-size:19px;line-height:1.25}
+    .izoh{color:var(--ink2);font-size:14px}
+    .legenda{display:flex;gap:16px;margin-top:12px;font-size:14px}
+    .nuqta{display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%}
+    .graf{position:relative;height:220px;margin-top:26px}
+    .chiz{position:absolute;left:0;right:0;height:0;border-top:1px solid var(--line);color:var(--ink2);font-size:12px}
+    .chiz span{position:absolute;left:0;top:-9px;padding-right:8px;background:var(--card);line-height:18px}
+    .ustunlar{position:absolute;inset:0 0 0 38px;display:flex}
+    .ustunlar button{position:relative;flex:1;min-width:0;display:flex;align-items:flex-end;justify-content:center;gap:2px;border:0;border-radius:8px;background:none}
+    .ustunlar button:hover,.ustunlar button.tanlandi{background:var(--soft)}
+    .ustunlar i{flex:0 1 13px;border-radius:5px 5px 0 0}
+    .kunlar{display:flex;margin:8px 0 0 38px;color:var(--ink2);font-size:12px;text-align:center}
+    .kunlar span{flex:1;min-width:0;white-space:nowrap}
+    .ishora{position:absolute;z-index:2;top:-22px;padding:9px 13px;border-radius:13px;background:#17181f;color:#fff;font-size:13px;line-height:1.5;white-space:nowrap;pointer-events:none;transform:translateX(-50%)}
+    .aylana{display:flex;justify-content:center;position:relative;margin:16px 0 12px}
+    .aylana div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+    .aylana b{font-size:27px;line-height:1.1}
+    .royxat{list-style:none}
+    .royxat li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+    .royxat b{font-variant-numeric:tabular-nums}
+    .royxat em{display:inline-block;min-width:58px;margin-left:10px;color:var(--ink2);font-style:normal;text-align:right}
+    .sayt{margin-top:16px}
+    .sayt p{display:flex;justify-content:space-between;gap:8px}
+    .sayt div{height:8px;margin:7px 0 5px;border-radius:4px;background:var(--soft)}
+    .sayt div i{display:block;height:100%;border-radius:4px}
+    .past{margin-top:16px}
+    summary{cursor:pointer;font-size:19px;font-weight:700}
+    .jadval{overflow-x:auto;margin-top:10px}
+    table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+    th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+    th:first-child,td:first-child{padding-left:0;text-align:left}
+    th{color:var(--ink2);font-weight:500;font-size:13px}
+    .xabar{margin-bottom:16px}
+    [hidden]{display:none!important}
+    @media(max-width:1020px){
+      .ilova{display:block;padding:14px}
+      .yon{position:static;height:auto;min-height:0;margin-bottom:18px;padding:16px}
+      .logo{padding:0 0 12px}.yon>p,.jonli{display:none}
+      .menyu{grid-template-columns:repeat(3,1fr);gap:6px}
+      .menyu button{justify-content:center;gap:7px;min-height:44px;padding:0 6px;background:var(--soft);font-size:14px}
+    }
+    @media(max-width:760px){
+      .tor{grid-template-columns:minmax(0,1fr)}
+      .davr{width:100%}.davr button{flex:1;padding:0 4px;font-size:14px}
+      h1{font-size:25px}.karta{padding:18px;border-radius:20px}.sonlar{gap:10px}.son{min-height:160px;padding:14px}
+      .qator b{font-size:28px}.farq{padding:3px 7px;font-size:12px}
+      .kunlar span:nth-child(even){visibility:hidden}
+      th,td{padding:10px 5px;font-size:14px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="ilova">
+    <aside class="yon">
+      <div class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="9" fill="#4353ee" /><path d="M8 19v-5M14 19V9M20 19v-8" stroke="#fff" stroke-width="3" stroke-linecap="round" /></svg>Rus tili</div>
+      <p>Saytlar</p>
+      <div class="menyu" id="saytlar" role="group" aria-label="Sayt"></div>
+      <div class="jonli"><small>Oxirgi yangilanish</small><b id="soat">–</b><small>Har daqiqada o‘zi yangilanadi</small></div>
+    </aside>
+    <main>
+      <div class="tepa">
+        <div><h1>Statistika</h1><p id="bugun" role="status">Yuklanmoqda…</p></div>
+        <div class="davr" id="davrlar" role="group" aria-label="Davr" hidden></div>
+      </div>
+      <p class="karta xabar" id="xabar" role="alert" hidden></p>
+      <div id="asosiy" hidden>
+        <div class="tor">
+          <div class="ustun">
+            <div class="sonlar" id="sonlar"></div>
+            <section class="karta">
+              <h3 id="grafNom"></h3>
+              <p class="izoh">Oxirgi 14 kun, kuniga nechta odam</p>
+              <div class="legenda" id="legenda"></div>
+              <div class="graf" id="graf"></div>
+              <div class="kunlar" id="sanalar"></div>
+            </section>
+          </div>
+          <div class="ustun">
+            <section class="karta">
+              <h3>Bosqichlar</h3>
+              <p class="izoh">Saytga kirganlarning necha foizi yetib borgan</p>
+              <div class="aylana" id="aylana"></div>
+              <ul class="royxat" id="royxat"></ul>
+            </section>
+            <section class="karta">
+              <h3>Saytlarni solishtirish</h3>
+              <p class="izoh">Kirganlarning necha foizi raqam qoldirgan</p>
+              <div id="solish"></div>
+            </section>
+          </div>
+        </div>
+        <section class="karta past"><details><summary>Kunlar bo‘yicha jadval</summary><div class="jadval"><table id="kunlar"></table></div></details></section>
+      </div>
+    </main>
+  </div>
+  <script>
+    const STAT_URL = "https://script.google.com/macros/s/AKfycbz6cWgbBbxSbXjF5p40QhzYnox81bfdKPE3kKw3Y-CLxcqpAWJpnKc759p3MzTAEiCe/exec";
+    const QADAM = ["Saytga kirdi", "Raqam qoldirdi", "Thank You’ga o‘tdi", "Tugmani bosdi"];
+    const SAYT = { ikkala: "Ikkalasi", oq: "Oq sayt", qora: "Qora sayt" };
+    const DAVR = { bugun: "Bugun", kecha: "Kecha", hafta: "7 kun", oy: "30 kun", hammasi: "Hammasi" };
+    const OLDIN = { kecha: "undan oldingi kun", hafta: "oldingi 7 kun", oy: "oldingi 30 kun" };
+    const RANG = { oq: "var(--oq)", qora: "var(--blue)" };
+    const YOY = ["", "var(--lid)", "var(--ty)", "var(--tugma)"];
+    const BELGI = [
+      '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+      '<path d="M21 16.5v3a2 2 0 0 1-2.2 2A18 18 0 0 1 2.5 5.2 2 2 0 0 1 4.5 3h3l1.5 4.5-2 1.5a13 13 0 0 0 8 8l1.5-2z"/>',
+      '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>',
+      '<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',
+    ];
+    const $ = (id) => document.getElementById(id);
+    const son = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, " ");
+    const yax = (x) => String(Math.round(x * 10) / 10).replace(".", ",") + "%";
+    const foiz = (a, b) => (b ? yax((a / b) * 100) : "–");
+    const sana = (k) => k.slice(8) + "." + k.slice(5, 7);
+    const ol = (x, s) => (s === "ikkala" ? x.oq.map((n, i) => n + x.qora[i]) : x[s]);
+    const holat = { sayt: "ikkala", davr: "bugun", qadam: 0 };
+    let malumot = null;
+
+    function tugmalar(id, royxat, nom) {
+      $(id).innerHTML = Object.entries(royxat).map(([k, m]) => `<button type="button" class="${k}" aria-pressed="${holat[nom] === k}">${id === "saytlar" ? "<i></i>" : ""}${m}</button>`).join("");
+      Object.keys(royxat).forEach((k, i) => ($(id).children[i].onclick = () => { holat[nom] = k; chiz(); }));
+    }
+
+    function farq(i, n) {
+      if (holat.davr === "bugun") return { izoh: "kecha " + son(ol(malumot.davrlar.kecha, holat.sayt)[i]) };
+      const o = malumot.davrlar["oldin_" + holat.davr];
+      if (!o) return { izoh: "jami odam" };
+      const eski = ol(o, holat.sayt)[i];
+      const p = eski ? ((n - eski) / eski) * 100 : null;
+      return { pil: p === null ? "" : `<span class="farq${p < 0 ? " kam" : ""}">${p > 0 ? "+" : p < 0 ? "−" : ""}${yax(Math.abs(p))}</span>`, izoh: `${OLDIN[holat.davr]}: ${son(eski)}` };
+    }
+
+    function chiz() {
+      tugmalar("saytlar", SAYT, "sayt");
+      tugmalar("davrlar", DAVR, "davr");
+      const q = ol(malumot.davrlar[holat.davr], holat.sayt);
+
+      $("sonlar").innerHTML = q.map((n, i) => {
+        const f = farq(i, n);
+        return `<button type="button" class="karta son" aria-pressed="${holat.qadam === i}"><span class="bosh"><span class="belgi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BELGI[i]}</svg></span>${f.pil || ""}</span><h2>${QADAM[i]}</h2><span class="qator"><b>${son(n)}</b><small>${f.izoh}</small></span></button>`;
+      }).join("");
+      [...$("sonlar").children].forEach((b, i) => (b.onclick = () => { holat.qadam = i; chiz(); }));
+
+      // Ustunli grafik: har bir sayt alohida ustun
+      const kimlar = holat.sayt === "ikkala" ? ["oq", "qora"] : [holat.sayt];
+      const kun = malumot.kunlar.slice(-14);
+      const maks = Math.max(...kun.flatMap((k) => kimlar.map((s) => k[s][holat.qadam])));
+      const daraja = 10 ** Math.floor(Math.log10(maks || 1));
+      const tepa = Math.max(4, [1, 2, 4, 6, 8, 10].map((x) => x * daraja).find((x) => x >= maks));
+      $("grafNom").textContent = `${QADAM[holat.qadam]}: kunlar bo‘yicha`;
+      $("legenda").innerHTML = kimlar.map((s) => `<span><i class="nuqta" style="background:${RANG[s]}"></i>${SAYT[s]}</span>`).join("");
+      $("graf").innerHTML = [0, .25, .5, .75, 1].map((f) => `<div class="chiz" style="bottom:${f * 100}%"><span>${son(tepa * f)}</span></div>`).join("") +
+        `<div class="ustunlar">${kun.map((k) => `<button type="button" aria-label="${sana(k.kun)}: ${kimlar.map((s) => `${SAYT[s]} ${k[s][holat.qadam]}`).join(", ")}">${kimlar.map((s) => `<i style="height:${(k[s][holat.qadam] / tepa) * 100}%;background:${RANG[s]}"></i>`).join("")}</button>`).join("")}</div><div class="ishora" hidden></div>`;
+      $("sanalar").innerHTML = kun.map((k) => `<span>${sana(k.kun)}</span>`).join("");
+      const ishora = $("graf").querySelector(".ishora"), ust = [...$("graf").querySelectorAll("button")];
+      const yop = () => { ishora.hidden = true; ust.forEach((b) => b.classList.remove("tanlandi")); };
+      ust.forEach((b, i) => {
+        b.onmouseenter = b.onfocus = b.onclick = () => {
+          yop(); b.classList.add("tanlandi"); ishora.hidden = false;
+          ishora.innerHTML = `${sana(kun[i].kun)}<br>` + kimlar.map((s) => `<i class="nuqta" style="background:${s === "qora" ? "#7c88ff" : RANG[s]}"></i>${SAYT[s]}: <b>${son(kun[i][s][holat.qadam])}</b>`).join("<br>");
+          const eni = $("graf").clientWidth, yarim = ishora.offsetWidth / 2;
+          ishora.style.left = Math.min(eni - yarim, Math.max(yarim, 38 + b.offsetLeft + b.offsetWidth / 2)) + "px";
+        };
+        b.onblur = yop;
+      });
+      $("graf").onmouseleave = yop;
+
+      // Aylana: saytga kirganlarga nisbatan foiz
+      const yoy = [1, 2, 3].map((i) => {
+        const r = 92 - (i - 1) * 17, uz = 2 * Math.PI * r, ulush = q[0] ? Math.min(1, q[i] / q[0]) : 0;
+        return `<circle cx="100" cy="100" r="${r}" stroke="#eceefa"/>` + (ulush ? `<circle cx="100" cy="100" r="${r}" stroke="${YOY[i]}" stroke-dasharray="${ulush * uz} ${uz}" stroke-linecap="round"/>` : "");
+      }).join("");
+      $("aylana").innerHTML = `<svg width="210" height="210" viewBox="0 0 200 200" fill="none" stroke-width="10" aria-hidden="true"><g transform="rotate(-90 100 100)">${yoy}</g></svg><div><b>${foiz(q[1], q[0])}</b><span class="izoh">lid</span></div>`;
+      $("royxat").innerHTML = [1, 2, 3].map((i) => `<li><span><i class="nuqta" style="background:${YOY[i]}"></i>${QADAM[i]}</span><span><b>${son(q[i])}</b><em>${foiz(q[i], q[0])}</em></span></li>`).join("");
+
+      $("solish").innerHTML = ["oq", "qora"].map((s) => {
+        const x = malumot.davrlar[holat.davr][s];
+        return `<div class="sayt"><p><span>${SAYT[s]}</span><b>${foiz(x[1], x[0])}</b></p><div><i style="width:${x[0] ? Math.min(100, (x[1] / x[0]) * 100) : 0}%;background:${RANG[s]}"></i></div><small class="izoh">${son(x[0])} kirdi, ${son(x[1])} lid, ${son(x[3])} tugma</small></div>`;
+      }).join("");
+      $("kunlar").innerHTML = `<tr><th scope="col">Kun</th>${["Kirdi", "Lid", "Thank You", "Tugma"].map((x) => `<th scope="col">${x}</th>`).join("")}</tr>` + malumot.kunlar.slice().reverse().map((k) => `<tr><td>${sana(k.kun)}</td>${ol(k, holat.sayt).map((n) => `<td>${son(n)}</td>`).join("")}</tr>`).join("");
+    }
+
+    function xato(matn) {
+      $("xabar").textContent = matn; $("xabar").hidden = false;
+      if (!malumot) $("bugun").textContent = "";
+    }
+
+    async function yukla() {
+      const kalit = location.hash.slice(1);
+      if (!kalit) return xato("Havola to‘liq emas. Dashbord havolasini # belgisidan keyingi qismi bilan birga oching.");
+      try {
+        const r = await fetch(STAT_URL, { method: "POST", credentials: "omit", body: JSON.stringify({ amal: "hisobot", kalit }) });
+        const j = await r.json();
+        if (j.xato) return xato("Havoladagi kalit noto‘g‘ri. Havolani qaytadan nusxalang.");
+        malumot = j;
+        const soat = new Date(j.vaqt).toLocaleTimeString("en-GB", { timeZone: "Asia/Tashkent", hour: "2-digit", minute: "2-digit" });
+        $("xabar").hidden = true; $("asosiy").hidden = $("davrlar").hidden = false;
+        $("soat").textContent = soat;
+        $("bugun").textContent = `${j.kunlar.at(-1).kun.split("-").reverse().join(".")}, soat ${soat} holati`;
+        chiz();
+      } catch {
+        xato("Ma’lumot kelmadi. Internetni tekshiring, bir daqiqadan keyin o‘zi qayta urinadi.");
+      }
+    }
+    window.addEventListener("hashchange", yukla);
+    setInterval(() => { if (!document.hidden) yukla(); }, 60000);
+    yukla();
+  </script>
+</body>
+
+</html>
