@@ -3,7 +3,9 @@ const STAT_URL = "https://script.google.com/macros/s/AKfycbz6cWgbBbxSbXjF5p40Qhz
 const STAT_SAYT = "oq";
 
 window.stat = (hodisa) => {
-  if (navigator.webdriver || /bot|crawl|spider|lighthouse|headless|preview/i.test(navigator.userAgent)) return;
+  // PageSpeed va shunga o'xshash tekshiruvchilar odam bo'lib sanalmasin: ular telefon yoki Mac nomidan kiradi, lekin aslida Linux
+  const soxta = /x86_64/.test(navigator.platform) && !/X11|CrOS/.test(navigator.userAgent);
+  if (soxta || navigator.webdriver || /bot|crawl|spider|lighthouse|headless|preview/i.test(navigator.userAgent)) return;
   try {
     // Bir odam bir kunda har bir hodisa uchun bir marta yuboriladi
     const bugun = new Date(Date.now() + 5 * 36e5).toISOString().slice(0, 10);
