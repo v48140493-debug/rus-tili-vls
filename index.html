@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rus tilida 0 dan gapirishgacha | Video darslik</title>
+  <meta name="description" content="Rus tilida 0 dan gapirishgacha video darsligi. O‘qituvchi Zarina Ismoilovna." />
+  <link rel="icon" href="data:," />
+  <style>*{margin:0;padding:0;box-sizing:border-box}@font-face{font-family:"Russo Fallback";src:local("Arial Black"),local("Roboto Black"),local("Arial Bold");size-adjust:88%}html{font-size:min(2.66667vw,12.8px);-webkit-text-size-adjust:100%}body{font:400 1.6rem/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}img{display:block}.page{position:relative;width:37.5rem;margin:0 auto;overflow:hidden}body{color:#000;background:#fff}.hero{position:relative;height:59.1rem;text-align:center}.hero__bg{position:absolute;inset:0}.hero__name{position:relative;padding-top:1rem;font:400 3.4rem/3.4rem Italianno,cursive}.title{position:relative;height:13.5rem;margin-top:1rem;font:400 3.6rem/4.5rem "Russo One","Russo Fallback",sans-serif;text-transform:uppercase;white-space:nowrap}.red{color:#ff2d1f}.hero__img{position:absolute;left:3.6rem;top:18.8rem;width:30.4rem;height:33.7rem;filter:drop-shadow(0 0 .5rem #0003)}.hero__cloud{position:absolute;left:0;top:42rem;width:37.5rem;height:16rem}.btn{position:relative;display:flex;align-items:center;gap:.9rem;width:33.7rem;height:8.1rem;margin:0 auto;padding:0 2.1rem;border:0;border-radius:4.1rem;background:#ff4135;box-shadow:0 .3rem #da2f24,0 .4rem 2rem #ff413580;color:#fff;font:400 1.8rem/1 "Russo One","Russo Fallback",sans-serif;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer}.btn__icon{flex:none;display:grid;place-items:center;width:4.5rem;height:4.4rem;border-radius:50%;background:#a61911}.btn__icon svg{width:1.54rem;height:1.98rem;filter:drop-shadow(0 0 1rem #ffffffe6)}.hero__btn{position:absolute;left:1.9rem;top:48.8rem}.learn{visibility:hidden}</style>
+  <link rel="preload" href="./fonts/RussoOne-Subset.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./css/main.css" media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="./css/main.css" />
+  </noscript>
+</head>
+
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="hero__bg"></div>
+      <p class="hero__name">Zarina Ismoilovna</p>
+      <h1 class="title">Rus tilida <span class="red">0 dan<br />gapirishgacha</span><br />video darsligi</h1>
+      <img class="hero__img" src="./images/speaker.avif" alt="O‘qituvchi Zarina Ismoilovna" width="608" height="674" loading="lazy" decoding="async" />
+      <div class="hero__cloud"></div>
+      <button class="btn hero__btn" type="button" data-open><span class="btn__icon"><svg viewBox="0 0 15.37 19.75" aria-hidden="true"><path fill="#fff" d="M15.37 7.9H9.08L10.48 0 0 11.85h6.29l-1.4 7.9z" /></svg></span>Hoziroq darsni ko’rish</button>
+    </header>
+
+    <section class="learn">
+      <h2 class="learn__title">Darsda siz</h2>
+      <ul class="learn__list">
+        <li class="card"><img class="card__num" src="./images/raqam-1.avif" alt="01" width="204" height="267" loading="lazy" decoding="async" /><p>Rus tilini 0 dan o'rganish</p></li>
+        <li class="card"><img class="card__num" src="./images/raqam-2.avif" alt="02" width="204" height="267" loading="lazy" decoding="async" /><p>Rus tilida gapirishgacha chiqish</p></li>
+        <li class="card"><img class="card__num" src="./images/raqam-3.avif" alt="03" width="204" height="267" loading="lazy" decoding="async" /><p>Rus tili muloqoti va<br />grammatikasini shakllantirishni<br />bepul o'rganasiz</p></li>
+      </ul>
+      <button class="btn" type="button" data-open><span class="btn__icon"><svg viewBox="0 0 15.37 19.75" aria-hidden="true"><path fill="#fff" d="M15.37 7.9H9.08L10.48 0 0 11.85h6.29l-1.4 7.9z" /></svg></span>Hoziroq darsni ko’rish</button>
+    </section>
+  </main>
+
+  <dialog class="modal" id="modal" aria-labelledby="modalTitle">
+    <button class="modal__close" type="button" id="close" aria-label="Yopish">×</button>
+    <h2 class="modal__title" id="modalTitle">Darsni ko’rish</h2>
+    <p class="modal__text">Ismingiz va telefon raqamingizni yozing.</p>
+    <form id="form" novalidate>
+      <label class="form__label" for="name">Ismingiz</label>
+      <input class="form__input" id="name" name="name" type="text" autocomplete="name" placeholder="Ismingizni kiriting" aria-describedby="nameError" />
+      <p class="form__error" id="nameError" role="alert"></p>
+      <label class="form__label" for="phone">Telefon raqamingiz</label>
+      <div class="form__phone">
+        <span class="form__code">+998</span>
+        <input class="form__input form__input--phone" id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="90 123 45 67" aria-describedby="phoneError" />
+      </div>
+      <p class="form__error" id="phoneError" role="alert"></p>
+      <button class="btn modal__btn" type="submit">Davom etish</button>
+      <p class="form__error" id="formError" role="alert"></p>
+    </form>
+  </dialog>
+  <script src="./js/app.js" defer></script>
+  <!-- Meta Pixel Code -->
+  <script defer>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', 'PIXEL_ID');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" alt="" loading="lazy" decoding="async" src="https://www.facebook.com/tr?id=PIXEL_ID&ev=PageView&noscript=1" /></noscript>
+  <!-- End Meta Pixel Code -->
+</body>
+
+</html>
