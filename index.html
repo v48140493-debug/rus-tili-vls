@@ -38,21 +38,17 @@
   </main>
 
   <dialog class="modal" id="modal" aria-labelledby="modalTitle">
-    <button class="modal__close" type="button" id="close" aria-label="Yopish">×</button>
-    <h2 class="modal__title" id="modalTitle">Darsni ko’rish</h2>
-    <p class="modal__text">Ismingiz va telefon raqamingizni yozing.</p>
+    <button class="modal__close" type="button" id="close" aria-label="Yopish"><svg width="16" height="16" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1 11L11 1M1 1L11 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg></button>
+    <h2 class="modal__title" id="modalTitle">Ro'yxatdan o'tish uchun ma'lumotlaringizni kiriting!</h2>
     <form id="form" novalidate>
-      <label class="form__label" for="name">Ismingiz</label>
-      <input class="form__input" id="name" name="name" type="text" autocomplete="name" placeholder="Ismingizni kiriting" aria-describedby="nameError" />
-      <p class="form__error" id="nameError" role="alert"></p>
-      <label class="form__label" for="phone">Telefon raqamingiz</label>
+      <label class="form__label" for="phone">Telefon raqamingiz:</label>
       <div class="form__phone">
-        <span class="form__code">+998</span>
-        <input class="form__input form__input--phone" id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="90 123 45 67" aria-describedby="phoneError" />
+        <button class="form__country" type="button" id="country" aria-label="Davlat kodini tanlash" aria-expanded="false" aria-controls="countries"><span id="flag">🇺🇿</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg><span class="form__code" id="code">+998</span></button>
+        <input class="form__input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="88 888 88 88" aria-describedby="phoneError" />
+        <ul class="form__list" id="countries" hidden></ul>
       </div>
       <p class="form__error" id="phoneError" role="alert"></p>
-      <button class="btn modal__btn" type="submit">Davom etish</button>
-      <p class="form__error" id="formError" role="alert"></p>
+      <button class="form__btn" type="submit">Davom etish</button>
     </form>
   </dialog>
   <script src="./js/app.js" defer></script>
