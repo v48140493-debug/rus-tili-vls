@@ -1,4 +1,4 @@
-// Statistika: kirdi, lid, thankyou, tugma. Telefon raqam bu yerga yuborilmaydi
+// Statistika: kirdi, ochdi (birinchi tugma), lid (forma), thankyou, tugma. Telefon raqam bu yerga yuborilmaydi
 const STAT_URL = "https://script.google.com/macros/s/AKfycbz6cWgbBbxSbXjF5p40QhzYnox81bfdKPE3kKw3Y-CLxcqpAWJpnKc759p3MzTAEiCe/exec";
 const STAT_SAYT = "oq";
 
@@ -42,6 +42,7 @@ if (statTugma) {
   window.stat("thankyou");
   statTugma.addEventListener("click", () => window.stat("tugma"));
 } else {
+  document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => window.stat("ochdi")));
   // Manba kuniga bir marta, birinchi kirishda aniqlanadi: lid va tugma ham shunga yoziladi
   try {
     const bugun = new Date(Date.now() + 5 * 36e5).toISOString().slice(0, 10);
