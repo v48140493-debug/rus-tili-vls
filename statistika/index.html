@@ -73,6 +73,14 @@
     .royxat li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
     .royxat b{font-variant-numeric:tabular-nums}
     .royxat em{display:inline-block;min-width:58px;margin-left:10px;color:var(--ink2);font-style:normal;text-align:right}
+    .vbosh{display:flex;align-items:center;gap:12px}
+    .vbosh .belgi{flex:none;color:var(--blue)}
+    .voronka{display:grid;grid-template-columns:minmax(0,300px) minmax(0,190px);justify-content:center;gap:22px;margin-top:18px}
+    .voronka svg{display:block;width:100%;height:auto}
+    .voronka ol{display:grid;grid-template-rows:repeat(4,1fr);list-style:none}
+    .voronka li{position:relative;display:flex;flex-direction:column;justify-content:center;padding-left:18px;border-left:1px solid #d5d8ec;font-size:14px;line-height:1.3;color:var(--ink2)}
+    .voronka li::before{content:"";position:absolute;left:-5px;top:50%;width:9px;height:9px;margin-top:-5px;border-radius:50%;background:var(--r)}
+    .voronka b{color:var(--ink);font-size:21px;line-height:1.2;font-variant-numeric:tabular-nums}
     .sayt{margin-top:16px}
     .sayt p{display:flex;justify-content:space-between;gap:8px}
     .sayt div{height:8px;margin:7px 0 5px;border-radius:4px;background:var(--soft)}
@@ -98,7 +106,7 @@
       .davr{width:100%}.davr button{flex:1;padding:0 4px;font-size:14px}
       h1{font-size:25px}.karta{padding:18px;border-radius:20px}.sonlar{gap:10px}.son{min-height:160px;padding:14px}
       .qator b{font-size:28px}.farq{padding:3px 7px;font-size:12px}
-      .menyu i{display:none}
+      .menyu i{display:none}.voronka{grid-template-columns:minmax(0,1fr) 106px;gap:14px}.voronka li{padding-left:13px;font-size:13px}.voronka b{font-size:18px}
       .kunlar span:nth-child(even){visibility:hidden}
       th,td{padding:10px 5px;font-size:14px}
     }
@@ -123,6 +131,13 @@
         <div class="tor">
           <div class="ustun">
             <div class="sonlar" id="sonlar"></div>
+            <section class="karta">
+              <div class="vbosh">
+                <span class="belgi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 9v6l-4 2v-8z" /></svg></span>
+                <div><h3>Voronka</h3><p class="izoh">Saytga kirganlar 100%</p></div>
+              </div>
+              <div class="voronka" id="voronka"></div>
+            </section>
             <section class="karta">
               <h3 id="grafNom"></h3>
               <p class="izoh">Oxirgi 14 kun, kuniga nechta odam</p>
@@ -196,6 +211,13 @@
         return `<button type="button" class="karta son" aria-pressed="${holat.qadam === i}"><span class="bosh"><span class="belgi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BELGI[i]}</svg></span>${f.pil || ""}</span><h2>${QADAM[i]}</h2><span class="qator"><b>${son(n)}</b><small>${f.izoh}</small></span></button>`;
       }).join("");
       [...$("sonlar").children].forEach((b, i) => (b.onclick = () => { holat.qadam = i; chiz(); }));
+
+      // Voronka: qatlam kengligi bezak, aniq foiz yonida yozilgan
+      const QAVAT = [["Kirdi", "#4353ee", "#6f7cf7"], ["Lid", "#2b86e3", "#68b2f5"], ["Thank You", "#8257ea", "#aa8af6"], ["Tugma", "#d9488f", "#f084b8"]];
+      $("voronka").innerHTML = `<svg viewBox="0 0 240 322" text-anchor="middle" fill="#fff" aria-hidden="true"><defs>${QAVAT.map((x, i) => `<linearGradient id="v${i}" x2="1"><stop stop-color="${x[1]}"/><stop offset=".5" stop-color="${x[1]}" stop-opacity=".86"/><stop offset="1" stop-color="${x[1]}"/></linearGradient>`).join("")}</defs>` + QAVAT.map((x, i) => {
+        const y = 14 + i * 75, t = 118 - i * 19, p = t - 17;
+        return `<path d="M${120 - t} ${y}L${120 - p} ${y + 62}Q120 ${y + 82} ${120 + p} ${y + 62}L${120 + t} ${y}Z" fill="#fff"/><path d="M${120 - t} ${y}L${120 - p} ${y + 62}Q120 ${y + 82} ${120 + p} ${y + 62}L${120 + t} ${y}Z" fill="url(#v${i})"/><ellipse cx="120" cy="${y}" rx="${t}" ry="11" fill="${x[2]}"/><text x="120" y="${y + 37}" font-size="21" font-weight="700">${son(q[i])}</text><text x="120" y="${y + 55}" font-size="13">${x[0]}</text>`;
+      }).reverse().join("") + `</svg><ol>${QADAM.map((nom, i) => `<li style="--r:${QAVAT[i][1]}"><b>${foiz(q[i], q[0])}</b>${nom}</li>`).join("")}</ol>`;
 
       // Ustunli grafik: har bir sayt alohida ustun
       const kimlar = holat.sayt === "ikkala" ? ["oq", "qora"] : [holat.sayt];
