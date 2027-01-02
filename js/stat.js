@@ -2,6 +2,19 @@
 const STAT_URL = "https://script.google.com/macros/s/AKfycbz6cWgbBbxSbXjF5p40QhzYnox81bfdKPE3kKw3Y-CLxcqpAWJpnKc759p3MzTAEiCe/exec";
 const STAT_SAYT = "oq";
 
+// Odam qayerdan kelgani: avval reklama havolasidagi utm_source, keyin ilova yoki oldingi sahifa
+const statManba = () => {
+  const q = new URLSearchParams(location.search);
+  const utm = (q.get("utm_source") || "").toLowerCase().replace(/[^a-z0-9_.-]/g, "").slice(0, 24);
+  if (utm) return { ig: "instagram", fb: "facebook", tg: "telegram", yt: "youtube" }[utm] || utm;
+  let oldingi = "";
+  try { oldingi = new URL(document.referrer).hostname; } catch { /* oldingi sahifa yo'q */ }
+  const belgi = navigator.userAgent + " " + (oldingi === location.hostname ? "" : oldingi);
+  const topildi = [["instagram", /instagram/i], ["facebook", /FBAN|FBAV|facebook|fb\.com/i], ["telegram", /telegram|t\.me/i], ["youtube", /youtube|youtu\.be/i], ["tiktok", /tiktok|musical_ly/i], ["google", /(^|\s|\.)google\./i]].find((x) => x[1].test(belgi));
+  return topildi ? topildi[0] : q.has("fbclid") ? "facebook" : "";
+};
+const statQurilma = /iPhone|iPad|iPod/.test(navigator.userAgent) ? "iphone" : /Android/.test(navigator.userAgent) ? "android" : "kompyuter";
+
 window.stat = (hodisa) => {
   // PageSpeed va shunga o'xshash tekshiruvchilar odam bo'lib sanalmasin: ular telefon yoki Mac nomidan kiradi, lekin aslida Linux
   const soxta = /x86_64/.test(navigator.platform) && !/X11|CrOS/.test(navigator.userAgent);
@@ -16,9 +29,10 @@ window.stat = (hodisa) => {
       localStorage.setItem("st_odam", odam);
     }
     localStorage.setItem("st_" + hodisa, bugun);
+    const manba = localStorage.getItem("st_manba") || "togridan";
     fetch(STAT_URL, {
       method: "POST", mode: "no-cors", credentials: "omit", keepalive: true,
-      body: JSON.stringify({ sayt: STAT_SAYT, hodisa, odam }),
+      body: JSON.stringify({ sayt: STAT_SAYT, hodisa, odam, manba, qurilma: statQurilma }),
     }).catch(() => localStorage.removeItem("st_" + hodisa));
   } catch { /* brauzer xotirani yopgan bo'lsa, sanalmaydi */ }
 };
@@ -28,6 +42,12 @@ if (statTugma) {
   window.stat("thankyou");
   statTugma.addEventListener("click", () => window.stat("tugma"));
 } else {
+  // Manba kuniga bir marta, birinchi kirishda aniqlanadi: lid va tugma ham shunga yoziladi
+  try {
+    const bugun = new Date(Date.now() + 5 * 36e5).toISOString().slice(0, 10);
+    const manba = localStorage.getItem("st_kirdi") === bugun ? "" : statManba();
+    if (manba) localStorage.setItem("st_manba", manba);
+  } catch { /* brauzer xotirani yopgan */ }
   // Sahifa ochilishiga xalaqit bermaslik uchun yuklanib bo'lgach yuboriladi
   const kirdi = () => window.stat("kirdi");
   window.addEventListener("load", () => setTimeout(kirdi, 500));
