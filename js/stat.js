@@ -53,3 +53,22 @@ if (statTugma) {
   window.addEventListener("load", () => setTimeout(kirdi, 500));
   window.addEventListener("pagehide", kirdi);
 }
+
+// Microsoft Clarity: saytdagi harakatlar yozuvi va issiqlik xaritasi
+const CLARITY_ID = "102lzue2043";
+window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+// Reklama cookie'lari o'chiq, telefon raqam yozuvda yashirin
+window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
+document.getElementById("phone")?.setAttribute("data-clarity-mask", "true");
+let clarityYuklandi = false;
+const clarityYukla = () => {
+  if (clarityYuklandi) return;
+  clarityYuklandi = true;
+  const skript = document.createElement("script");
+  skript.async = true;
+  skript.src = "https://www.clarity.ms/tag/" + CLARITY_ID;
+  document.head.append(skript);
+};
+// Sahifa ochilishini sekinlashtirmaydi: yuklangandan keyin yoki birinchi harakatda ulanadi
+window.addEventListener("load", () => setTimeout(clarityYukla, 1500));
+["pointerdown", "scroll", "keydown"].forEach((h) => window.addEventListener(h, clarityYukla, { once: true, passive: true }));
