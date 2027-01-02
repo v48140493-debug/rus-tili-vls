@@ -134,13 +134,37 @@
       .kunlar span:nth-child(even){visibility:hidden}
       th,td{padding:10px 5px;font-size:14px}
     }
+    body.yopiq .ilova{display:none}
+    .login{display:grid;gap:14px;width:min(400px,calc(100% - 28px));margin:max(24px,14vh) auto 24px;padding:30px 26px}
+    .login .logo{padding:0 0 4px}
+    .login h1{font-size:25px}
+    .login label{display:grid;gap:6px;color:var(--ink2);font-size:14px}
+    .login input{width:100%;height:52px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);font:inherit;font-size:16px}
+    .login input:focus{outline:3px solid var(--blue);outline-offset:1px}
+    .parol{position:relative;display:block}
+    .parol input{padding-right:92px}
+    .parol button{position:absolute;right:6px;top:6px;height:40px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--ink2);font-size:14px}
+    .login .kir{height:54px;border:0;border-radius:14px;background:#4353ee;color:#fff;font-weight:600;font-size:16px}
+    .login .kir:disabled{opacity:.6}
+    .login [role=alert]{color:var(--yomon2);font-size:14px}
+    .login [role=alert]:empty{display:none}
+    .logo button{display:grid;place-items:center;width:40px;height:40px;margin:-8px -6px -8px auto;border:0;border-radius:12px;background:none;color:var(--ink2)}
+    .logo button:hover{background:var(--soft);color:var(--ink)}
   </style>
 </head>
 
-<body>
+<body class="yopiq">
+  <form class="karta login" id="login" hidden>
+    <div class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="9" fill="#4353ee" /><path d="M8 19v-5M14 19V9M20 19v-8" stroke="#fff" stroke-width="3" stroke-linecap="round" /></svg>Rus tili</div>
+    <h1>Statistikaga kirish</h1>
+    <label>Login <input id="ism" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required /></label>
+    <label>Parol <span class="parol"><input id="parol" name="password" type="password" autocomplete="current-password" required /><button type="button" id="koz">Ko‘rsat</button></span></label>
+    <p id="loginXato" role="alert"></p>
+    <button class="kir" id="kir">Kirish</button>
+  </form>
   <div class="ilova">
     <aside class="yon">
-      <div class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="9" fill="#4353ee" /><path d="M8 19v-5M14 19V9M20 19v-8" stroke="#fff" stroke-width="3" stroke-linecap="round" /></svg>Rus tili</div>
+      <div class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="9" fill="#4353ee" /><path d="M8 19v-5M14 19V9M20 19v-8" stroke="#fff" stroke-width="3" stroke-linecap="round" /></svg>Rus tili<button type="button" id="chiqish" title="Chiqish" aria-label="Chiqish"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M15 8l4 4-4 4M19 12H10" /></svg></button></div>
       <p>Saytlar</p>
       <div class="menyu" id="saytlar" role="group" aria-label="Sayt"></div>
       <div class="jonli"><small>Oxirgi yangilanish</small><b id="soat">–</b><small>Har daqiqada o‘zi yangilanadi</small></div>
@@ -392,13 +416,52 @@
       if (!malumot) $("bugun").textContent = "";
     }
 
+    // Kirish: login va parol serverda tekshiriladi, brauzerda faqat u bergan kalit saqlanadi
+    let kalit = null;
+    try { kalit = localStorage.getItem("st_kalit"); } catch { /* xotira yopiq bo'lsa, har safar so'raladi */ }
+    function kalitQoy(k) {
+      kalit = k;
+      try { k ? localStorage.setItem("st_kalit", k) : localStorage.removeItem("st_kalit"); } catch { /* saqlanmasa ham ishlaydi */ }
+      document.body.classList.toggle("yopiq", !k);
+      $("login").hidden = !!k;
+      if (!k) { malumot = null; $("asosiy").hidden = true; }
+    }
+    $("login").onsubmit = async (e) => {
+      e.preventDefault();
+      $("kir").disabled = true;
+      $("kir").textContent = "Tekshirilmoqda…";
+      $("loginXato").textContent = "";
+      try {
+        const r = await fetch(STAT_URL, { method: "POST", credentials: "omit", body: JSON.stringify({ amal: "kirish", login: $("ism").value, parol: $("parol").value }) });
+        const j = await r.json();
+        if (j.kalit) {
+          $("parol").value = "";
+          kalitQoy(j.kalit);
+          yukla();
+        } else {
+          $("loginXato").textContent = j.xato === "kop" ? "Juda ko‘p xato urinish bo‘ldi. 10 daqiqadan keyin qayta kiring." : "Login yoki parol noto‘g‘ri.";
+          $("parol").select();
+        }
+      } catch {
+        $("loginXato").textContent = "Ulanib bo‘lmadi. Internetni tekshirib, qayta urining.";
+      }
+      $("kir").disabled = false;
+      $("kir").textContent = "Kirish";
+    };
+    $("koz").onclick = () => {
+      const ochiq = $("parol").type === "password";
+      $("parol").type = ochiq ? "text" : "password";
+      $("koz").textContent = ochiq ? "Yashir" : "Ko‘rsat";
+    };
+    $("chiqish").onclick = () => kalitQoy(null);
+
     async function yukla() {
-      const kalit = location.hash.slice(1);
-      if (!kalit) return xato("Havola to‘liq emas. Dashbord havolasini # belgisidan keyingi qismi bilan birga oching.");
+      if (!kalit) return;
       try {
         const r = await fetch(STAT_URL, { method: "POST", credentials: "omit", body: JSON.stringify({ amal: "hisobot", kalit, ...(holat.davr === "oraliq" && { dan: $("dan").value, gacha: $("gacha").value }) }) });
         const j = await r.json();
-        if (j.xato) return xato("Havoladagi kalit noto‘g‘ri. Havolani qaytadan nusxalang.");
+        if (!kalit) return;
+        if (j.xato) return kalitQoy(null);
         malumot = j;
         const soat = new Date(j.vaqt).toLocaleTimeString("en-GB", { timeZone: "Asia/Tashkent", hour: "2-digit", minute: "2-digit" });
         $("xabar").hidden = true; $("asosiy").hidden = $("davrlar").hidden = false;
@@ -409,8 +472,9 @@
         xato("Ma’lumot kelmadi. Internetni tekshiring, bir daqiqadan keyin o‘zi qayta urinadi.");
       }
     }
-    window.addEventListener("hashchange", yukla);
     setInterval(() => { if (!document.hidden) yukla(); }, 60000);
+    if (location.hash) history.replaceState(null, "", location.pathname);
+    kalitQoy(kalit);
     yukla();
   </script>
 </body>
