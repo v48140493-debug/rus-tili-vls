@@ -35,9 +35,9 @@
     .davr{display:flex;padding:4px;border-radius:15px;background:var(--card)}
     .davr button{min-height:40px;padding:0 14px;border:0;border-radius:11px;background:none;white-space:nowrap}
     .davr button[aria-pressed=true]{background:#17181f;color:#fff}
-    .tor{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
-    .ustun{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
-    .sonlar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .tor{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:16px}
+    .tor .karta{display:flex;flex-direction:column;min-width:0}
+    .sonlar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
     .son{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:158px;border:0;text-align:left;box-shadow:inset 0 0 0 0 var(--blue);transition:box-shadow .15s}
     .son[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--blue)}
     .son:first-child{background:linear-gradient(135deg,#4353ee,#5b69f6);color:#fff}
@@ -48,7 +48,7 @@
     .farq{padding:3px 9px;border-radius:8px;background:#d5f7dc;color:#0b5a1e;font-size:13px;font-weight:600}
     .farq.kam{background:#ffdfdf;color:#9b1c1c}
     .son h2{margin-top:14px;font-size:14px;font-weight:600}
-    .qator{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}
+    .qator b,.qator small{display:block}
     .qator b{font-size:32px;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
     .qator small{color:var(--ink2);font-size:13px}
     .son:first-child small{color:#e7e9ff}
@@ -66,8 +66,8 @@
     .kunlar{display:flex;margin:8px 0 0 38px;color:var(--ink2);font-size:12px;text-align:center}
     .kunlar span{flex:1;min-width:0;white-space:nowrap}
     .ishora{position:absolute;z-index:2;top:-22px;padding:9px 13px;border-radius:13px;background:#17181f;color:#fff;font-size:13px;line-height:1.5;white-space:nowrap;pointer-events:none;transform:translateX(-50%)}
-    .aylana{display:flex;justify-content:center;position:relative;margin:16px 0 12px}
-    .aylana div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+    .aylana{display:flex;justify-content:center;position:relative;margin:auto 0;padding:16px 0 12px}
+    .aylana div{position:absolute;inset:4px 0 0;display:grid;place-content:center;text-align:center}
     .aylana b{font-size:27px;line-height:1.1}
     .royxat{list-style:none}
     .royxat li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
@@ -75,12 +75,13 @@
     .royxat em{display:inline-block;min-width:58px;margin-left:10px;color:var(--ink2);font-style:normal;text-align:right}
     .vbosh{display:flex;align-items:center;gap:12px}
     .vbosh .belgi{flex:none;color:var(--blue)}
-    .voronka{display:grid;grid-template-columns:minmax(0,300px) minmax(0,190px);justify-content:center;gap:22px;margin-top:18px}
+    .voronka{display:grid;grid-template-columns:minmax(0,300px) minmax(0,190px);justify-content:center;gap:22px;margin:auto 0;padding-top:18px}
     .voronka svg{display:block;width:100%;height:auto}
     .voronka ol{display:grid;grid-template-rows:repeat(4,1fr);list-style:none}
     .voronka li{position:relative;display:flex;flex-direction:column;justify-content:center;padding-left:18px;border-left:1px solid #d5d8ec;font-size:14px;line-height:1.3;color:var(--ink2)}
     .voronka li::before{content:"";position:absolute;left:-5px;top:50%;width:9px;height:9px;margin-top:-5px;border-radius:50%;background:var(--r)}
     .voronka b{color:var(--ink);font-size:21px;line-height:1.2;font-variant-numeric:tabular-nums}
+    #solish{display:grid;align-content:space-evenly;flex:1}
     .sayt{margin-top:16px}
     .sayt p{display:flex;justify-content:space-between;gap:8px}
     .sayt div{height:8px;margin:7px 0 5px;border-radius:4px;background:var(--soft)}
@@ -104,7 +105,7 @@
     @media(max-width:760px){
       .tor{grid-template-columns:minmax(0,1fr)}
       .davr{width:100%}.davr button{flex:1;padding:0 4px;font-size:14px}
-      h1{font-size:25px}.karta{padding:18px;border-radius:20px}.sonlar{gap:10px}.son{min-height:160px;padding:14px}
+      h1{font-size:25px}.karta{padding:18px;border-radius:20px}.sonlar{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tor{gap:12px;margin-top:12px}.past{margin-top:12px}.son{min-height:160px;padding:14px}
       .qator b{font-size:28px}.farq{padding:3px 7px;font-size:12px}
       .menyu i{display:none}.voronka{grid-template-columns:minmax(0,1fr) 106px;gap:14px}.voronka li{padding-left:13px;font-size:13px}.voronka b{font-size:18px}
       .kunlar span:nth-child(even){visibility:hidden}
@@ -128,37 +129,39 @@
       </div>
       <p class="karta xabar" id="xabar" role="alert" hidden></p>
       <div id="asosiy" hidden>
+        <div class="sonlar" id="sonlar"></div>
         <div class="tor">
-          <div class="ustun">
-            <div class="sonlar" id="sonlar"></div>
-            <section class="karta">
-              <div class="vbosh">
-                <span class="belgi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 9v6l-4 2v-8z" /></svg></span>
-                <div><h3>Voronka</h3><p class="izoh">Saytga kirganlar 100%</p></div>
-              </div>
-              <div class="voronka" id="voronka"></div>
-            </section>
-            <section class="karta">
-              <h3 id="grafNom"></h3>
-              <p class="izoh">Oxirgi 14 kun, kuniga nechta odam</p>
-              <div class="legenda" id="legenda"></div>
-              <div class="graf" id="graf"></div>
-              <div class="kunlar" id="sanalar"></div>
-            </section>
-          </div>
-          <div class="ustun">
-            <section class="karta">
-              <h3>Bosqichlar</h3>
-              <p class="izoh">Saytga kirganlarning necha foizi yetib borgan</p>
-              <div class="aylana" id="aylana"></div>
-              <ul class="royxat" id="royxat"></ul>
-            </section>
-            <section class="karta">
-              <h3>Saytlarni solishtirish</h3>
-              <p class="izoh">Kirganlarning necha foizi raqam qoldirgan</p>
-              <div id="solish"></div>
-            </section>
-          </div>
+          <section class="karta">
+            <div class="vbosh">
+              <span class="belgi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 9v6l-4 2v-8z" /></svg></span>
+              <div><h3>Voronka</h3><p class="izoh">Saytga kirganlar 100%</p></div>
+            </div>
+            <div class="voronka" id="voronka"></div>
+          </section>
+          <section class="karta">
+            <div class="vbosh">
+              <span class="belgi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9zM16 3.5A9 9 0 0 1 20.5 8H16z" /></svg></span>
+              <div><h3>Bosqichlar</h3><p class="izoh">Kirganlarning necha foizi yetib borgan</p></div>
+            </div>
+            <div class="aylana" id="aylana"></div>
+            <ul class="royxat" id="royxat"></ul>
+          </section>
+          <section class="karta">
+            <div class="vbosh">
+              <span class="belgi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11" /></svg></span>
+              <div><h3 id="grafNom"></h3><p class="izoh">Oxirgi 14 kun, kuniga nechta odam</p></div>
+            </div>
+            <div class="legenda" id="legenda"></div>
+            <div class="graf" id="graf"></div>
+            <div class="kunlar" id="sanalar"></div>
+          </section>
+          <section class="karta">
+            <div class="vbosh">
+              <span class="belgi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3" /></svg></span>
+              <div><h3>Saytlarni solishtirish</h3><p class="izoh">Kirganlarning necha foizi raqam qoldirgan</p></div>
+            </div>
+            <div id="solish"></div>
+          </section>
         </div>
         <section class="karta past"><details><summary>Kunlar bo‘yicha jadval</summary><div class="jadval"><table id="kunlar"></table></div></details></section>
       </div>
