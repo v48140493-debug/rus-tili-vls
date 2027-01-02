@@ -16,6 +16,7 @@ async function sendFormData() {
     body.append("Ism", lead.Ism || "");
     body.append("Telefon raqam", lead.TelefonRaqam);
     body.append("Royhatdan o'tgan vaqti", lead.SanaSoat);
+    body.append("Sayt", "rus-tili-vls");
     const response = await fetch(SHEET_URL, { method: "POST", body });
     const answer = await response.text();
     // Apps Script xato bo'lsa ham 200 qaytarishi mumkin, shuning uchun javob ichini ham tekshiramiz
